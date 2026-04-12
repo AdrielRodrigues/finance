@@ -1,0 +1,36 @@
+# --- IDEs & System ---
+.vscode/
+.idea/
+.DS_Store
+node_modules/
+dist/
+build/
+*.log
+
+# --- Backend (Node/Fastify/Prisma) ---
+backend/node_modules/
+backend/dist/
+backend/.env
+
+# Prisma específicos
+backend/prisma/*.db
+backend/prisma/*.db-journal
+
+# --- Frontend (Next.js) ---
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env*
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+
+# --- Docker & Infra ---
+.docker/
+# Não ignore o docker-compose.yml, mas ignore arquivos de volume se você criá-los localmente
+postgres_data/ 
+
+# --- Testes ---
+coverage/
+.nyc_output/
