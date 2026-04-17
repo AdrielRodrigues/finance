@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Transaction {
+  id                String   @id @default(uuid())
+  data              DateTime
+  resumo            String
+  categoria         String
+  autor             String
+  valor             Decimal  @db.Decimal(10, 2)
+  referenciaParcela Int      @default(1)
+  totalParcelas     Int      @default(1)
+  mes               String
+  origem            String
+  banco             String
+  createdAt         DateTime @default(now())
+
+  @@map("transactions")
+}
